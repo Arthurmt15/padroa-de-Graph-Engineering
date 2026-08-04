@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DB_FILE: /app/data/graph.json
+    volumes:
+      - ./data:/app/data
