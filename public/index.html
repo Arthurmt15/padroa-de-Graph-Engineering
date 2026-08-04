@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Graph CRUD</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Graph CRUD</h1>
+      <p>Grafo de conhecimento — nodes e edges</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Criar nó</h2>
+        <form id="node-form">
+          <input id="node-label" placeholder="Label (ex: Pessoa)" required />
+          <input id="node-props" placeholder='Propriedades JSON (ex: {"nome":"Arthur"})' />
+          <button type="submit">Adicionar</button>
+        </form>
+        <h2>Criar aresta</h2>
+        <form id="edge-form">
+          <select id="edge-source" required></select>
+          <select id="edge-target" required></select>
+          <input id="edge-label" placeholder="Label (ex: TRABALHA_EM)" />
+          <button type="submit">Conectar</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Nós <span id="node-count"></span></h2>
+        <ul id="node-list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Arestas <span id="edge-count"></span></h2>
+        <ul id="edge-list"></ul>
+      </section>
+    </main>
+
+    <dialog id="neighbor-dialog">
+      <form method="dialog">
+        <h3 id="neighbor-title"></h3>
+        <ul id="neighbor-list"></ul>
+        <button>Fechar</button>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
